@@ -9,17 +9,21 @@ class Solution {
 
         long p = n > 0 ? n : (long) n * -1;
         double ans = 1.0;
-
-        while (p > 0) {
-            if (p % 2 == 0) {
-                x = x * x;
-                p = p / 2;
-            } else {
-                ans = ans * x;
-                p = p - 1;
-            }
-        }
+        ans = solve(ans, x, p);
 
         return n > 0 ? ans : (double) 1 / (double) ans;
+    }
+
+    private double solve(double ans, double x, long p) {
+        if (p <= 0) {
+            return ans;
+        }
+
+        if (p % 2 == 0) {
+            return solve(ans, x * x, (long) p / 2);
+        } else {
+            ans = ans * x;
+            return solve(ans, x, p - 1);
+        }
     }
 }
