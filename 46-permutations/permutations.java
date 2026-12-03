@@ -1,24 +1,27 @@
 class Solution {
     public List<List<Integer>> permute(int[] nums) {
         List<List<Integer>> ans = new ArrayList<>();
-        int a[] = new int[nums.length];
-        return solve(nums, a, new ArrayList<>(), ans);
+        return solve(nums, 0, ans);
     }
 
-    private List<List<Integer>> solve(int nums[], int []a, List<Integer> arr, List<List<Integer>> ans) {
-        if (arr.size() >= nums.length) {
-            ans.add(new ArrayList<>(arr));
+    private List<List<Integer>> solve(int nums[], int ind, List<List<Integer>> ans) {
+        if (ind >= nums.length) {
+            ans.add(Arrays.stream(nums)
+                    .boxed()
+                    .collect(Collectors.toList()));
             return ans;
         }
 
-        for(int i=0;i<nums.length;i++){
-            if(a[i]!=1){
-                arr.add(nums[i]);
-                a[i] = 1;
-                solve(nums, a, arr, ans);
-                arr.remove(arr.size()-1);
-                a[i] = 0;
-            }
+        for (int i = ind; i < nums.length; i++) {
+            int t = nums[i];
+            nums[i] = nums[ind];
+            nums[ind] = t;
+
+            solve(nums, ind + 1, ans);
+
+            t = nums[i];
+            nums[i] = nums[ind];
+            nums[ind] = t;
         }
 
         return ans;
