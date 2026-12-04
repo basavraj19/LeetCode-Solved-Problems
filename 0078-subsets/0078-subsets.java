@@ -2,22 +2,17 @@ class Solution {
     public List<List<Integer>> subsets(int[] nums) {
         List<List<Integer>> ans = new ArrayList<>();
 
-        return getSubsets(nums, 0, new ArrayList<>(), ans);
-    }
+        for (int i = 0; i < Math.pow(2, nums.length); i++) {
+            List<Integer> arr = new ArrayList<>();
+            for (int j = 0; j < nums.length; j++) {
+                if ((i & (1 << j)) != 0) {
+                    arr.add(nums[j]);
+                }
+            }
 
-    private List<List<Integer>> getSubsets(int nums[], int ind, List<Integer> arr,
-            List<List<Integer>> ans) {
-        if (ind >= nums.length) {
-            ans.add(new ArrayList<>(arr));
-            return ans;
+            ans.add(arr);
         }
-
-        arr.add(nums[ind]);
-        ans = getSubsets(nums, ind + 1, arr, ans);
-
-        arr.remove(arr.size() - 1);
-        ans = getSubsets(nums, ind + 1, arr, ans);
-
         return ans;
     }
+
 }
