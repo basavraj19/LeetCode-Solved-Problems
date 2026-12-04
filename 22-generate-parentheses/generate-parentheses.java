@@ -11,11 +11,12 @@ class Solution {
             return ans;
         }
 
- if (open < n) {
+        if (open < n) {
             sb.append('(');
             solve(sb, ans, n, open + 1, close);
             sb.deleteCharAt(sb.length() - 1);
         }
+
         if (close < open) {
             sb.append(')');
             solve(sb, ans, n, open, close + 1);
