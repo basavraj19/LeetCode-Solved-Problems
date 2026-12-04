@@ -7,16 +7,23 @@ class Solution {
         long temp = n > 0 ? n : (long) n * -1;
         double ans = 1.0;
 
-        while (temp > 0) {
-            if (temp % 2 == 0) {
-                x *= x;
-                temp /= 2;
-            } else {
-                ans *= x;
-                temp -= 1;
-            }
-        }
-        
+        ans = solve(ans, x, temp);
+
         return n > 0 ? ans : 1 / ans;
+    }
+
+    private double solve(double ans, double x, long n) {
+
+        if (n == 0) {
+            return ans;
+        }
+
+        if (n % 2 == 0) {
+            ans = solve(ans, x * x, n / 2);
+        } else {
+            ans = solve(ans * x, x, n - 1);
+        }
+
+        return ans;
     }
 }
