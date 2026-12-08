@@ -2,10 +2,11 @@ class Solution {
     public List<String> generateParenthesis(int n) {
         List<String> ans = new ArrayList<>();
         StringBuilder sb = new StringBuilder();
-        return solve(sb, ans, n, 0, 0);
+
+        return solve(0, 0, n, sb, ans);
     }
 
-    private List<String> solve(StringBuilder sb, List<String> ans, int n, int open, int close) {
+    private List<String> solve(int open, int close, int n, StringBuilder sb, List<String> ans) {
         if (open == n && close == n) {
             ans.add(sb.toString());
             return ans;
@@ -13,13 +14,13 @@ class Solution {
 
         if (open < n) {
             sb.append('(');
-            solve(sb, ans, n, open + 1, close);
+            solve(open + 1, close, n, sb, ans);
             sb.deleteCharAt(sb.length() - 1);
         }
 
         if (close < open) {
             sb.append(')');
-            solve(sb, ans, n, open, close + 1);
+            solve(open, close + 1, n, sb, ans);
             sb.deleteCharAt(sb.length() - 1);
         }
 
