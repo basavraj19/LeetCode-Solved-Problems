@@ -1,31 +1,20 @@
-
-import java.util.Arrays;
-
 class Solution {
     public int numSubseq(int[] nums, int target) {
         Arrays.sort(nums);
-
-        int MOD = 1_000_000_007;
-        int n = nums.length;
-
-        int[] power = new int[n];
+        int ans = 0, mod = 1000000007;
+        int power[] = new int[nums.length];
         power[0] = 1;
 
-        for (int i = 1; i < n; i++) {
-            power[i] = (int) ((2L * power[i - 1]) % MOD);
+        for (int i = 1; i < nums.length; i++) {
+            power[i] = (power[i - 1] * 2) % mod;
         }
 
-        int low = 0;
-        int high = n - 1;
-        int ans = 0;
+        int low = 0, high = nums.length - 1;
 
         while (low <= high) {
-
             if (nums[low] + nums[high] <= target) {
-
-                ans = (ans + power[high - low]) % MOD;
+                ans = (ans + power[high - low]) % mod;
                 low++;
-
             } else {
                 high--;
             }
