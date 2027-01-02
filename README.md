@@ -75,6 +75,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1524-string-matching-in-an-array](https://github.com/basavraj19/LeetCode-Solved-Problems/tree/master/1524-string-matching-in-an-array) |
 | [1614-maximum-nesting-depth-of-the-parentheses](https://github.com/basavraj19/LeetCode-Solved-Problems/tree/main/1614-maximum-nesting-depth-of-the-parentheses/) | Easy |
 | [1781-sum-of-beauty-of-all-substrings](https://github.com/basavraj19/LeetCode-Solved-Problems/tree/main/1781-sum-of-beauty-of-all-substrings/) | Medium |
+| [1796-second-largest-digit-in-a-string](https://github.com/basavraj19/LeetCode-Solved-Problems/tree/main/1796-second-largest-digit-in-a-string/) | Easy |
 | [1895-minimum-number-of-operations-to-move-all-balls-to-each-box](https://github.com/basavraj19/LeetCode-Solved-Problems/tree/master/1895-minimum-number-of-operations-to-move-all-balls-to-each-box) |
 | [1903-largest-odd-number-in-string](https://github.com/basavraj19/LeetCode-Solved-Problems/tree/main/1903-largest-odd-number-in-string/) | Easy |
 | [2059-unique-length-3-palindromic-subsequences](https://github.com/basavraj19/LeetCode-Solved-Problems/tree/master/2059-unique-length-3-palindromic-subsequences) |
@@ -110,6 +111,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0451-sort-characters-by-frequency](https://github.com/basavraj19/LeetCode-Solved-Problems/tree/main/0451-sort-characters-by-frequency/) | Medium |
 | [0560-subarray-sum-equals-k](https://github.com/basavraj19/LeetCode-Solved-Problems/tree/main/0560-subarray-sum-equals-k/) | Medium |
 | [1781-sum-of-beauty-of-all-substrings](https://github.com/basavraj19/LeetCode-Solved-Problems/tree/main/1781-sum-of-beauty-of-all-substrings/) | Medium |
+| [1796-second-largest-digit-in-a-string](https://github.com/basavraj19/LeetCode-Solved-Problems/tree/main/1796-second-largest-digit-in-a-string/) | Easy |
 | [2059-unique-length-3-palindromic-subsequences](https://github.com/basavraj19/LeetCode-Solved-Problems/tree/master/2059-unique-length-3-palindromic-subsequences) |
 ## Bit Manipulation
 | Problem Name | Difficulty |
